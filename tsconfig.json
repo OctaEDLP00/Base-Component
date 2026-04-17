@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    /* Base Options */
+    "target": "ESNext",
+    "module": "ESNext", // Cambiado de ES6 a ESNext para mejor soporte de MJS
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "rootDir": "./",
+    "outDir": "./dist",
+
+    /* Strictness */
+    "strict": true,
+    "noImplicitAny": true,
+    "useDefineForClassFields": true, // Vital para Web Components (Shadow DOM/Props)
+
+    /* Interop & Helpers */
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+
+    /* Declaration Generation */
+    "declaration": true,
+    "emitDeclarationOnly": true, // tsup se encarga del JS, tsc solo de los tipos (.d.ts)
+    "declarationDir": "./dist",
+  },
+  "include": ["src/**/*"], // Corregido "includes" -> "include"
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"],
+}
